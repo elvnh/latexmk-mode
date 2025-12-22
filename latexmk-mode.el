@@ -7,12 +7,16 @@
   (file-name-nondirectory
        (concat (file-name-sans-extension (buffer-file-name (current-buffer))) ".pdf")))
 
+(defun elvnh/get-latex-pdf-buffer ()
+  (get-buffer (elvnh/get-latex-pdf-name)))
+
 (defun elvnh/latexmk-open-pdf ()
   (interactive)
   (find-file-other-window (elvnh/get-latex-pdf-name)))
 
 (defun elvnh/revert-pdf-buffer ()
-  (with-current-buffer (elvnh/get-latex-pdf-name) (revert-buffer-quick)))
+  (let ((buf (elvnh/get-latex-pdf-buffer)))
+    (with-current-buffer (elvnh/get-latex-pdf-buffer) (revert-buffer-quick))))
 
 (defun elvnh/run-latexmk ()
   (interactive)
