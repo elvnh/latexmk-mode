@@ -1,3 +1,8 @@
+;; TODO:
+;; - Allow setting variable to not always enable midnight mode
+;; - Allow opening pdf in same frame
+;; - Run latexmk -c on quitting
+
 (define-minor-mode latexmk-mode
   "Toggle LatexMK mode."
   :init-value nil
@@ -10,10 +15,15 @@
 (defun elvnh/get-latex-pdf-buffer ()
   (get-buffer (elvnh/get-latex-pdf-name)))
 
-;; TODO: set midnight mode when reopening too
+(defun elvnh/set-dark-theme ()
+  (interactive)
+  (with-current-buffer (elvnh/get-latex-pdf-buffer)
+    (pdf-view-midnight-minor-mode t)))
+
 (defun elvnh/latexmk-open-pdf ()
   (interactive)
-  (find-file-other-window (elvnh/get-latex-pdf-name)))
+  (find-file-other-window (elvnh/get-latex-pdf-name))
+  (elvnh/set-dark-theme))
 
 (defun elvnh/revert-pdf-buffer ()
   (let ((buf (elvnh/get-latex-pdf-buffer)))
@@ -23,21 +33,16 @@
 (defun elvnh/run-latexmk ()
   (interactive)
   (call-process-shell-command
-   (concat "latexmk -pdf " (buffer-file-name (current-buffer)))))
+   (concat "latexmk -pdf " (buffer-file-name (current-buffer))))
+  (elvnh/revert-pdf-buffer))
 
 (defun elvnh/latexmk-after-save ()
   (if (and (bound-and-true-p latexmk-mode) (eql major-mode 'latex-mode))
-      (progn
-        (elvnh/run-latexmk)
-        (elvnh/revert-pdf-buffer))))
+      (elvnh/run-latexmk)))
 
 (defun elvnh/start-latexmk-mode ()
   (latexmk-mode)
-  (elvnh/run-latexmk)
-  ; Enable midnight mode for the pdf automatically
-  (with-current-buffer
-      (find-file-noselect (elvnh/get-latex-pdf-name))
-      (pdf-view-midnight-minor-mode t)))
+  (elvnh/run-latexmk))
 
 (add-hook 'after-save-hook 'elvnh/latexmk-after-save)
 (add-hook 'latex-mode-hook 'elvnh/start-latexmk-mode)
