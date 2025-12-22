@@ -17,7 +17,7 @@
 
 (defun elvnh/revert-pdf-buffer ()
   (let ((buf (elvnh/get-latex-pdf-buffer)))
-    (if (not (eql buf nil))
+    (if buf
         (with-current-buffer buf (revert-buffer-quick)))))
 
 (defun elvnh/run-latexmk ()
