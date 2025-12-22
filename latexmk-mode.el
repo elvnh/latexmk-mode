@@ -10,13 +10,15 @@
 (defun elvnh/get-latex-pdf-buffer ()
   (get-buffer (elvnh/get-latex-pdf-name)))
 
+;; TODO: set midnight mode when reopening too
 (defun elvnh/latexmk-open-pdf ()
   (interactive)
   (find-file-other-window (elvnh/get-latex-pdf-name)))
 
 (defun elvnh/revert-pdf-buffer ()
   (let ((buf (elvnh/get-latex-pdf-buffer)))
-    (with-current-buffer (elvnh/get-latex-pdf-buffer) (revert-buffer-quick))))
+    (if (not (eql buf nil))
+        (with-current-buffer buf (revert-buffer-quick)))))
 
 (defun elvnh/run-latexmk ()
   (interactive)
