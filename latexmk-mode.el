@@ -1,7 +1,8 @@
 ;; TODO:
-;; - Allow setting variable to not always enable midnight mode
 ;; - Allow opening pdf in same frame
 ;; - Run latexmk -c on quitting
+;; - Display compilation errors
+;; - Don't assume pdf-view is used, i.e don't set dark theme
 
 (define-minor-mode latexmk-mode
   "Toggle LatexMK mode."
@@ -40,7 +41,7 @@
   (if (and
        (bound-and-true-p latexmk-mode)
        (eql major-mode 'latex-mode)
-       (equal (file-name-extension (buffer-file-name (current-buffer))) ".tex"))
+       (equal (file-name-extension (buffer-file-name (current-buffer))) "tex"))
       (elvnh/run-latexmk)))
 
 (defun elvnh/start-latexmk-mode ()
