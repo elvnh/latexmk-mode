@@ -37,7 +37,10 @@
   (elvnh/revert-pdf-buffer))
 
 (defun elvnh/latexmk-after-save ()
-  (if (and (bound-and-true-p latexmk-mode) (eql major-mode 'latex-mode))
+  (if (and
+       (bound-and-true-p latexmk-mode)
+       (eql major-mode 'latex-mode)
+       (equal (file-name-extension (buffer-file-name (current-buffer))) ".tex"))
       (elvnh/run-latexmk)))
 
 (defun elvnh/start-latexmk-mode ()
