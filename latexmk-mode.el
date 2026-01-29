@@ -2,12 +2,11 @@
 ;; - Allow opening pdf in same frame
 ;; - Run latexmk -c on quitting
 ;; - Display compilation errors
-;; - Don't assume pdf-view is used, i.e don't set dark theme
 
 (define-minor-mode latexmk-mode
-  "Toggle LatexMK mode."
+  "Toggle latexmk-mode."
   :init-value nil
-  :lighter " LatexMK ")
+  :lighter " latexmk ")
 
 (defun elvnh/get-latex-pdf-name ()
   (file-name-nondirectory
@@ -16,15 +15,9 @@
 (defun elvnh/get-latex-pdf-buffer ()
   (get-buffer (elvnh/get-latex-pdf-name)))
 
-(defun elvnh/set-dark-theme ()
-  (interactive)
-  (with-current-buffer (elvnh/get-latex-pdf-buffer)
-    (pdf-view-midnight-minor-mode t)))
-
 (defun elvnh/latexmk-open-pdf ()
   (interactive)
-  (find-file-other-window (elvnh/get-latex-pdf-name))
-  (elvnh/set-dark-theme))
+  (find-file-other-window (elvnh/get-latex-pdf-name)))
 
 (defun elvnh/revert-pdf-buffer ()
   (let ((buf (elvnh/get-latex-pdf-buffer)))
@@ -49,4 +42,3 @@
   (elvnh/run-latexmk))
 
 (add-hook 'after-save-hook 'elvnh/latexmk-after-save)
-(add-hook 'latex-mode-hook 'elvnh/start-latexmk-mode)
